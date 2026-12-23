@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "api:pull": "curl -s --create-dirs -o api/openapi.json https://raw.githubusercontent.com/nick-taylor4730/payments-simulator/main/docs/api/openapi.json",
+    "api:types": "npx -y openapi-typescript@7 api/openapi.json -o src/api/schema.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -18,8 +20,14 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "msw": "^3.0.13",
     "oxlint": "^1.98.0",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }
